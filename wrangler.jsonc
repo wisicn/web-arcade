@@ -1,0 +1,30 @@
+/**
+ * Cloudflare Workers configuration — https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "web-arcade",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-23",
+
+  // Serve the static HTML files from ./public
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "single-page-application",
+    // How .html files are matched against URLs. Default is "auto-trailing-slash"
+    // (e.g. /tank.html redirects to /tank). Other options:
+    //   "auto-trailing-slash"  - redirect /tank.html -> /tank (default)
+    //   "force-trailing-slash" - redirect /tank -> /tank/
+    //   "drop-trailing-slash"  - redirect /tank/ -> /tank
+    //   "none"                 - serve /tank.html as-is, no redirects
+    "html_handling": "auto-trailing-slash",
+    // Without this binding, env.ASSETS is undefined in the Worker and every
+    // request that falls through to the fetch handler (e.g. /favicon.ico)
+    // returns a 500.
+    "binding": "ASSETS"
+  },
+
+  "observability": {
+    "enabled": true
+  }
+}

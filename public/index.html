@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Game Arcade</title>
+<link rel="icon" href="/favicon.ico" />
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#151515;color:#ddd;font-family:"Courier New",monospace;
+       min-height:100vh;display:flex;flex-direction:column;align-items:center}
+  header{text-align:center;padding:48px 16px 8px}
+  h1{letter-spacing:10px;color:#e8c860;font-size:30px;text-shadow:0 0 12px rgba(232,200,96,.35)}
+  .sub{color:#888;font-size:12px;letter-spacing:4px;margin-top:10px}
+  .rule{width:220px;height:1px;background:#333;margin:22px auto 0}
+  main{width:100%;max-width:860px;padding:32px 16px 60px}
+  h2{color:#999;font-size:13px;letter-spacing:4px;margin-bottom:18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+  .card{border:3px solid #555;background:#101010;text-decoration:none;color:#ddd;
+        display:flex;flex-direction:column;transition:border-color .15s,transform .15s}
+  .card:hover{border-color:#e8c860;transform:translateY(-3px)}
+  .card:hover .name{color:#e8c860}
+  .thumb{height:150px;background:#000;display:flex;align-items:center;justify-content:center;
+         border-bottom:3px solid #555;position:relative;overflow:hidden}
+  .card:hover .thumb{border-bottom-color:#e8c860}
+  .info{padding:12px 14px 14px}
+  .name{font-size:16px;letter-spacing:3px;color:#fff;transition:color .15s}
+  .desc{font-size:12px;color:#888;line-height:1.6;margin-top:6px}
+  .tags{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
+  .tag{font-size:10px;letter-spacing:1px;color:#999;border:1px solid #444;padding:2px 7px}
+  .play{position:absolute;inset:auto 0 0 0;background:rgba(232,200,96,.9);color:#151515;
+        font-size:11px;letter-spacing:3px;text-align:center;padding:5px 0;
+        opacity:0;transition:opacity .15s}
+  .card:hover .play{opacity:1}
+  /* --- Tank pixel art (CSS box-shadow sprite) --- */
+  .tank{width:8px;height:8px;position:relative;
+        box-shadow:
+        /* treads */
+        0 0 #c8c8c8, 8px 0 #c8c8c8, 16px 0 #c8c8c8, 24px 0 #c8c8c8, 32px 0 #c8c8c8, 40px 0 #c8c8c8,
+        0 8px #c8c8c8, 40px 8px #c8c8c8,
+        0 16px #c8c8c8, 8px 16px #c8c8c8, 16px 16px #c8c8c8, 24px 16px #c8c8c8, 32px 16px #c8c8c8, 40px 16px #c8c8c8,
+        /* body */
+        8px 24px #e0c830, 16px 24px #e0c830, 24px 24px #e0c830, 32px 24px #e0c830,
+        8px 32px #e0c830, 16px 32px #e0c830, 24px 32px #e0c830, 32px 32px #e0c830,
+        /* turret */
+        20px 40px #e0c830, 20px 48px #e0c830, 20px 56px #e0c830, 20px 64px #e0c830,
+        /* treads */
+        0 72px #c8c8c8, 8px 72px #c8c8c8, 16px 72px #c8c8c8, 24px 72px #c8c8c8, 32px 72px #c8c8c8, 40px 72px #c8c8c8,
+        0 80px #c8c8c8, 40px 80px #c8c8c8,
+        0 88px #c8c8c8, 8px 88px #c8c8c8, 16px 88px #c8c8c8, 24px 88px #c8c8c8, 32px 88px #c8c8c8, 40px 88px #c8c8c8;
+        transform:translateY(-14px)}
+  /* --- Coming soon card --- */
+  .card.soon{border-style:dashed;border-color:#444;cursor:default}
+  .card.soon:hover{border-color:#666;transform:none}
+  .card.soon:hover .name{color:#ddd}
+  .soon-q{font-size:44px;color:#3a3a3a;letter-spacing:4px}
+  .card.soon .tag{border-color:#333;color:#666}
+  footer{color:#555;font-size:11px;letter-spacing:2px;padding:0 16px 32px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <h1>GAME ARCADE</h1>
+  <div class="sub">SELECT A GAME TO PLAY</div>
+  <div class="rule"></div>
+</header>
+<main>
+  <h2>— GAMES —</h2>
+  <div class="grid" id="games">
+    <a class="card" href="tank.html">
+      <div class="thumb"><div class="tank"></div><div class="play">▶ PLAY</div></div>
+      <div class="info">
+        <div class="name">TANK BATTLE</div>
+        <div class="desc">Classic tank combat. Defend your base, clear every stage and chase the high score.</div>
+        <div class="tags"><span class="tag">ARCADE</span><span class="tag">SINGLE PLAYER</span><span class="tag">KEYBOARD</span></div>
+      </div>
+    </a>
+    <div class="card soon">
+      <div class="thumb"><div class="soon-q">? ? ?</div></div>
+      <div class="info">
+        <div class="name">COMING SOON</div>
+        <div class="desc">A new game is in the works. Check back soon.</div>
+        <div class="tags"><span class="tag">SOON</span></div>
+      </div>
+    </div>
+  </div>
+</main>
+<footer>© GAME ARCADE — INSERT COIN</footer>
+</body>
+</html>
